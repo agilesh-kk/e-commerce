@@ -1,3 +1,44 @@
+import { useEffect, useState } from 'react'
+import api from '../api/axios.js'
+import ProductCard from '../components/ProductCard.jsx'
+
 export default function ShopPage() {
-  return <h1>Shop</h1>
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    ;(async () => {
+      try {
+        const res = await api.get('/products')
+        if (active) setProducts(res.data)
+      } catch {
+        if (active) setError('Failed to load products')
+      } finally {
+        if (active) setLoading(false)
+      }
+    })()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (loading) return <p>Loading products…</p>
+  if (error) return <p className="error">{error}</p>
+
+  return (
+    <div>
+      <h1>Shop</h1>
+      {products.length === 0 ? (
+        <p>No products available.</p>
+      ) : (
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
