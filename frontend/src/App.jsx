@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -14,10 +15,12 @@ import ProductOrdersPage from './pages/admin/ProductOrdersPage.jsx'
 import CustomerOrdersPage from './pages/admin/CustomerOrdersPage.jsx'
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <>
-      <Navbar />
-      <main className="container">
+      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <main className={`container ${menuOpen ? 'sidebar-open' : 'menu-closed'}`}>
         <Routes>
           <Route path="/" element={<ShopPage />} />
           <Route path="/login" element={<LoginPage />} />
