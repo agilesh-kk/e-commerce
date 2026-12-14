@@ -14,4 +14,8 @@ public interface ProductService {
     ProductResponse getActiveById(Long id);
 
     ProductResponse update(Long id, ProductUpdateRequest request);
+
+    void softDelete(Long id);
+
+    List<ProductResponse> getAll();
 }

@@ -71,4 +71,21 @@ public class ProductServiceImpl implements ProductService {
         Product saved = productRepository.save(product);
         return productMapper.toResponse(saved);
     }
+
+    @Override
+    @Transactional
+    public void softDelete(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
+        product.setActive(false);
+        productRepository.save(product);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getAll() {
+        return productRepository.findAll().stream()
+                .map(productMapper::toResponse)
+                .toList();
+    }
 }
