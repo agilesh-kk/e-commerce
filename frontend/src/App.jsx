@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import AdminRoute from './components/AdminRoute.jsx'
 import ShopPage from './pages/ShopPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -21,12 +23,54 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route path="/orders/:id" element={<BillPage />} />
-          <Route path="/admin/products" element={<ManageProductsPage />} />
-          <Route path="/admin/product-orders" element={<ProductOrdersPage />} />
-          <Route path="/admin/customer-orders" element={<CustomerOrdersPage />} />
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <CheckoutPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/orders"
+            element={
+              <ProtectedRoute>
+                <OrdersPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/orders/:id"
+            element={
+              <ProtectedRoute>
+                <BillPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/products"
+            element={
+              <AdminRoute>
+                <ManageProductsPage />
+              </AdminRoute>
+            }
+          />
+          <Route
+            path="/admin/product-orders"
+            element={
+              <AdminRoute>
+                <ProductOrdersPage />
+              </AdminRoute>
+            }
+          />
+          <Route
+            path="/admin/customer-orders"
+            element={
+              <AdminRoute>
+                <CustomerOrdersPage />
+              </AdminRoute>
+            }
+          />
           <Route path="*" element={<div>Page not found</div>} />
         </Routes>
       </main>
