@@ -12,4 +12,6 @@ public interface OrderService {
     List<OrderResponse> getMyOrders(String email);
 
     OrderResponse getBill(Long orderId, Authentication authentication);
+
+    List<OrderResponse> getUserOrders(Long userId);
 }

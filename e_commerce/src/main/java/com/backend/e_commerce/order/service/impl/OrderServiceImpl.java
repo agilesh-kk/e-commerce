@@ -108,4 +108,12 @@ public class OrderServiceImpl implements OrderService {
         }
         return orderMapper.toResponse(order);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getUserOrders(Long userId) {
+        return orderRepository.findByUserId(userId).stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
 }
