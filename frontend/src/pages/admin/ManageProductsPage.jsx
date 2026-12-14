@@ -10,7 +10,6 @@ export default function ManageProductsPage() {
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
   const [submitting, setSubmitting] = useState(false)
-  const [message, setMessage] = useState('')
 
   const load = async () => {
     setLoading(true)
@@ -47,14 +46,13 @@ export default function ManageProductsPage() {
       stockQuantity: String(product.stockQuantity),
     })
     setError('')
-    setMessage('')
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
-    setMessage('')
     setSubmitting(true)
+    const successMessage = editingId ? 'Product updated successfully.' : 'Product added successfully.'
     const payload = {
       name: form.name,
       description: form.description,
@@ -65,13 +63,12 @@ export default function ManageProductsPage() {
       if (editingId) {
         const current = products.find((product) => product.id === editingId)
         await api.put(`/products/${editingId}`, { ...payload, active: current?.active ?? true })
-        setMessage('Product updated')
       } else {
         await api.post('/products', payload)
-        setMessage('Product created')
       }
       resetForm()
       await load()
+      window.alert(successMessage)
     } catch (err) {
       const data = err.response?.data
       const fieldError = data?.fieldErrors && Object.values(data.fieldErrors)[0]
@@ -84,12 +81,11 @@ export default function ManageProductsPage() {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this product? It will be marked inactive.')) return
     setError('')
-    setMessage('')
     try {
       await api.delete(`/products/${id}`)
       if (editingId === id) resetForm()
-      setMessage('Product deleted')
       await load()
+      window.alert('Product deleted successfully.')
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to delete product')
     }
@@ -97,11 +93,10 @@ export default function ManageProductsPage() {
 
   const handleRestore = async (id) => {
     setError('')
-    setMessage('')
     try {
       await api.post(`/products/${id}/restore`)
-      setMessage('Product restored')
       await load()
+      window.alert('Product restored successfully.')
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to restore product')
     }
@@ -147,7 +142,6 @@ export default function ManageProductsPage() {
           </label>
         </div>
         {error && <p className="error">{error}</p>}
-        {message && <p className="success">{message}</p>}
         <div className="form-actions">
           {editingId && (
             <button type="button" className="link-button" onClick={resetForm}>

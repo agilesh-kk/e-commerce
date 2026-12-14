@@ -20,7 +20,7 @@ export default function Navbar() {
       </Link>
       <div className="nav-links">
         <Link to="/">Shop</Link>
-        {user && <Link to="/cart">Cart{count > 0 ? ` (${count})` : ''}</Link>}
+        {user?.role === 'CUSTOMER' && <Link to="/cart">Cart{count > 0 ? ` (${count})` : ''}</Link>}
         {user && <Link to="/orders">Orders</Link>}
         {user?.role === 'ADMIN' && (
           <>

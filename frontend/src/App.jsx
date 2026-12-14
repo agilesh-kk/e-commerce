@@ -25,7 +25,7 @@ export default function App() {
           <Route
             path="/cart"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['CUSTOMER']}>
                 <CartPage />
               </ProtectedRoute>
             }
