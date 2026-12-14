@@ -32,4 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
+### Local config (contains credentials) ###
+src/main/resources/application.properties
+
 src/main/resources/application.properties
