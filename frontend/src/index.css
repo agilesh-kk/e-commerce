@@ -238,3 +238,24 @@ button.primary {
   margin-top: 12px;
   color: var(--primary);
 }
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.checkout-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.bill-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
