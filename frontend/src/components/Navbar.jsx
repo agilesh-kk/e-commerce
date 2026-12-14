@@ -4,11 +4,12 @@ import { useCart } from '../context/CartContext.jsx'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
-  const { count } = useCart()
+  const { count, clear } = useCart()
   const navigate = useNavigate()
 
   const handleLogout = async () => {
     await logout()
+    clear()
     navigate('/')
   }
 

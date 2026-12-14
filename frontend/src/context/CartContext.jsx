@@ -1,11 +1,12 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from './AuthContext.jsx'
 
 const CartContext = createContext(null)
-const STORAGE_KEY = 'cart'
+const LEGACY_KEY = 'cart'
 
-function loadInitial() {
+function loadFrom(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     const parsed = raw ? JSON.parse(raw) : []
     return Array.isArray(parsed) ? parsed : []
   } catch {
@@ -14,11 +15,40 @@ function loadInitial() {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(loadInitial)
+  const { user, loading } = useAuth()
+  const [items, setItems] = useState([])
+  const prevUserId = useRef(undefined)
+  const hydratedKey = useRef(null)
+
+  const storageKey = user ? `cart:user:${user.id}` : 'cart:guest'
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-  }, [items])
+    localStorage.removeItem(LEGACY_KEY)
+  }, [])
+
+  useEffect(() => {
+    if (loading) return
+    const currentId = user?.id ?? null
+    const prevId = prevUserId.current
+
+    if (prevId !== undefined && prevId !== null && currentId === null) {
+      localStorage.removeItem(`cart:user:${prevId}`)
+      setItems([])
+      prevUserId.current = null
+      hydratedKey.current = storageKey
+      return
+    }
+
+    setItems(loadFrom(storageKey))
+    hydratedKey.current = storageKey
+    prevUserId.current = currentId
+  }, [loading, user?.id, storageKey])
+
+  useEffect(() => {
+    if (loading) return
+    if (hydratedKey.current !== storageKey) return
+    localStorage.setItem(storageKey, JSON.stringify(items))
+  }, [items, storageKey, loading])
 
   const addItem = (product) => {
     setItems((prev) => {
