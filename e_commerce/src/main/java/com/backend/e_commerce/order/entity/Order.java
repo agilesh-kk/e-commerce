@@ -1,5 +1,6 @@
-package com.backend.e_commerce.entity;
+package com.backend.e_commerce.order.entity;
 
+import com.backend.e_commerce.user.entity.User;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

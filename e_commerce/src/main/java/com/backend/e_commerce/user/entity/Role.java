@@ -1,4 +1,4 @@
-package com.backend.e_commerce.entity;
+package com.backend.e_commerce.user.entity;
 
 public enum Role {
     ADMIN,

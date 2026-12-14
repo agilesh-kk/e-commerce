@@ -1,6 +1,6 @@
-package com.backend.e_commerce.repository;
+package com.backend.e_commerce.order.repository;
 
-import com.backend.e_commerce.entity.OrderItem;
+import com.backend.e_commerce.order.entity.OrderItem;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

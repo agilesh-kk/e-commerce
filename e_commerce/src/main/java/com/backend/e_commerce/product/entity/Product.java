@@ -1,4 +1,4 @@
-package com.backend.e_commerce.entity;
+package com.backend.e_commerce.product.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
