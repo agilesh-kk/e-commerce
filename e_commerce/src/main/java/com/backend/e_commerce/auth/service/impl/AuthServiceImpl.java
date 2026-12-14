@@ -1,8 +1,10 @@
 package com.backend.e_commerce.auth.service.impl;
 
 import com.backend.e_commerce.auth.dto.LoginRequest;
+import com.backend.e_commerce.auth.dto.RegisterRequest;
 import com.backend.e_commerce.auth.service.AuthService;
 import com.backend.e_commerce.user.dto.UserResponse;
+import com.backend.e_commerce.user.entity.Role;
 import com.backend.e_commerce.user.entity.User;
 import com.backend.e_commerce.user.mapper.UserMapper;
 import com.backend.e_commerce.user.service.UserService;
@@ -33,6 +35,13 @@ public class AuthServiceImpl implements AuthService {
         this.securityContextRepository = securityContextRepository;
         this.userService = userService;
         this.userMapper = userMapper;
+    }
+
+    @Override
+    public UserResponse register(RegisterRequest request) {
+        User user = userService.createUser(request.getFullName(), request.getEmail(), request.getPassword(),
+                Role.CUSTOMER);
+        return userMapper.toResponse(user);
     }
 
     @Override
