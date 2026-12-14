@@ -116,4 +116,12 @@ public class OrderServiceImpl implements OrderService {
                 .map(orderMapper::toResponse)
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getProductOrders(Long productId) {
+        return orderRepository.findDistinctByItemsProductId(productId).stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
 }

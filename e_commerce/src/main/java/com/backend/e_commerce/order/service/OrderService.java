@@ -14,4 +14,6 @@ public interface OrderService {
     OrderResponse getBill(Long orderId, Authentication authentication);
 
     List<OrderResponse> getUserOrders(Long userId);
+
+    List<OrderResponse> getProductOrders(Long productId);
 }
