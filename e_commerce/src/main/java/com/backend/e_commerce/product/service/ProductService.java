@@ -17,5 +17,7 @@ public interface ProductService {
 
     void softDelete(Long id);
 
+    ProductResponse restore(Long id);
+
     List<ProductResponse> getAll();
 }

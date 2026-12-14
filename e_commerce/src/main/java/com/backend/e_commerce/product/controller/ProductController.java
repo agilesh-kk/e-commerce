@@ -53,4 +53,9 @@ public class ProductController {
         productService.softDelete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/{id}/restore")
+    public ResponseEntity<ProductResponse> restore(@PathVariable Long id) {
+        return ResponseEntity.ok(productService.restore(id));
+    }
 }

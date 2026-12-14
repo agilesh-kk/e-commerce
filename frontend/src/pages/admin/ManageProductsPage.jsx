@@ -95,6 +95,18 @@ export default function ManageProductsPage() {
     }
   }
 
+  const handleRestore = async (id) => {
+    setError('')
+    setMessage('')
+    try {
+      await api.post(`/products/${id}/restore`)
+      setMessage('Product restored')
+      await load()
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to restore product')
+    }
+  }
+
   return (
     <div>
       <h1>Manage Products</h1>
@@ -181,9 +193,15 @@ export default function ManageProductsPage() {
                     <button type="button" className="link-button" onClick={() => startEdit(product)}>
                       Edit
                     </button>
-                    <button type="button" className="link-button remove" onClick={() => handleDelete(product.id)}>
-                      Delete
-                    </button>
+                    {product.active ? (
+                      <button type="button" className="link-button remove" onClick={() => handleDelete(product.id)}>
+                        Delete
+                      </button>
+                    ) : (
+                      <button type="button" className="link-button" onClick={() => handleRestore(product.id)}>
+                        Restore
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>
