@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import api from '../api/axios.js'
 import ProductCard from '../components/ProductCard.jsx'
+import { useCart } from '../context/CartContext.jsx'
 
 export default function ShopPage() {
+  const { addItem } = useCart()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -35,7 +37,7 @@ export default function ShopPage() {
       ) : (
         <div className="product-grid">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} onAdd={addItem} />
           ))}
         </div>
       )}

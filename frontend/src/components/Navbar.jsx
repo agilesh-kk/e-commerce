@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useCart } from '../context/CartContext.jsx'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
+  const { count } = useCart()
   const navigate = useNavigate()
 
   const handleLogout = async () => {
@@ -17,7 +19,7 @@ export default function Navbar() {
       </Link>
       <div className="nav-links">
         <Link to="/">Shop</Link>
-        <Link to="/cart">Cart</Link>
+        <Link to="/cart">Cart{count > 0 ? ` (${count})` : ''}</Link>
         {user && <Link to="/orders">Orders</Link>}
         {user?.role === 'ADMIN' && (
           <>
