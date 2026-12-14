@@ -39,13 +39,12 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
           </button>
         </div>
         <div className="nav-links" onClick={closeMenuOnNavigation}>
-          <Link to="/">Shop</Link>
+          <Link to="/">{user?.role === 'ADMIN' ? 'Available Products' : 'Shop'}</Link>
           {user?.role === 'CUSTOMER' && <Link to="/cart">Cart{count > 0 ? ` (${count})` : ''}</Link>}
-          {user && <Link to="/orders">Orders</Link>}
+          {user?.role === 'CUSTOMER' && <Link to="/orders">Orders</Link>}
           {user?.role === 'ADMIN' && (
             <>
               <Link to="/admin/products">Manage Products</Link>
-              <Link to="/admin/product-orders">Product Orders</Link>
               <Link to="/admin/customer-orders">Customer Orders</Link>
             </>
           )}

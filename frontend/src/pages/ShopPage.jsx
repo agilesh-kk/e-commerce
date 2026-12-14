@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import api from '../api/axios.js'
 import ProductCard from '../components/ProductCard.jsx'
 import { useCart } from '../context/CartContext.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function ShopPage() {
   const { addItem } = useCart()
+  const { user, loading: authLoading } = useAuth()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -31,13 +33,17 @@ export default function ShopPage() {
 
   return (
     <div>
-      <h1>Shop</h1>
+      <h1>{user?.role === 'ADMIN' ? 'Available Products' : 'Shop'}</h1>
       {products.length === 0 ? (
         <p>No products available.</p>
       ) : (
         <div className="product-grid">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} onAdd={addItem} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onAdd={authLoading || user?.role === 'ADMIN' ? undefined : addItem}
+            />
           ))}
         </div>
       )}

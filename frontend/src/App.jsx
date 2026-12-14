@@ -11,7 +11,6 @@ import CheckoutPage from './pages/CheckoutPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
 import BillPage from './pages/BillPage.jsx'
 import ManageProductsPage from './pages/admin/ManageProductsPage.jsx'
-import ProductOrdersPage from './pages/admin/ProductOrdersPage.jsx'
 import CustomerOrdersPage from './pages/admin/CustomerOrdersPage.jsx'
 
 export default function App() {
@@ -36,7 +35,7 @@ export default function App() {
           <Route
             path="/checkout"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['CUSTOMER']}>
                 <CheckoutPage />
               </ProtectedRoute>
             }
@@ -44,7 +43,7 @@ export default function App() {
           <Route
             path="/orders"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['CUSTOMER']}>
                 <OrdersPage />
               </ProtectedRoute>
             }
@@ -52,7 +51,7 @@ export default function App() {
           <Route
             path="/orders/:id"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['CUSTOMER']}>
                 <BillPage />
               </ProtectedRoute>
             }
@@ -62,14 +61,6 @@ export default function App() {
             element={
               <AdminRoute>
                 <ManageProductsPage />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/product-orders"
-            element={
-              <AdminRoute>
-                <ProductOrdersPage />
               </AdminRoute>
             }
           />
