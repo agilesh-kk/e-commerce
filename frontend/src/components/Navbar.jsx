@@ -22,6 +22,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
 
   return (
     <>
+      {user && <span className="nav-user">Hi, {user.fullName}</span>}
       <nav id="nav-sidebar" className="sidebar" aria-label="Main navigation" hidden={!menuOpen}>
         <div className="sidebar-header">
           <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
@@ -49,12 +50,9 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
             </>
           )}
           {user ? (
-            <>
-              <span className="nav-user">Hi, {user.fullName}</span>
-              <button type="button" className="link-button" onClick={handleLogout}>
-                Logout
-              </button>
-            </>
+            <button type="button" className="link-button" onClick={handleLogout}>
+              Logout
+            </button>
           ) : (
             <>
               <Link to="/login">Login</Link>
